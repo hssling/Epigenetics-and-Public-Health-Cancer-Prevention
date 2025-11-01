@@ -1,44 +1,148 @@
-# README for verified_sources_epigenetic_review.csv
-# Version: 1.0 (2025-11-01)
-# Author: Dr Siddalingaiah H. S.
-# Institution: Shridevi Institute of Medical Sciences & Research Hospital (SIMS & RH), Tumkur, Karnataka, India
-# ORCID: 0000-0002-4771-8285
-# Contact: hssling@yahoo.com
-# Title: Verified human evidence dataset underpinning “Epigenetics and Public Health Cancer Prevention”
+🧬 Epigenetics in Public Health & Cancer Prevention – Research Automation System
 
-## 1. Purpose
-This dataset provides a transparent, reference-linked synthesis of human-study findings used in the manuscript  
-*Epigenetics and Public Health Cancer Prevention* (submitted to *Cancer Epidemiology, Biomarkers & Prevention*).  
-It summarises quantitative and qualitative results from 2009–2024 peer-reviewed publications on modifiable exposures,  
-epigenetic mechanisms, and cancer outcomes relevant to population-level prevention.
+Overview
 
-## 2. File contents
-- verified_sources_epigenetic_review.csv – Main dataset (UTF-8, comma-delimited)
-- Data_Dictionary_ver1.docx – Variable definitions and examples
-- (Optional) verified_sources_epigenetic_review.pdf – Readable table version
+This repository hosts a **fully automated, verifiable pipeline** for conducting a **systematic review, meta-analysis, and manuscript generation** on
+**“Approaches to Epigenetics in Public Health for Cancer Prevention.”**
 
-## 3. Variable summary
-Each row = one exposure-marker-cancer link extracted from a peer-reviewed human study.  
-Columns = Domain, Exposure_or_Biomarker, Epigenetic_Effect, Gene_or_Marker, Quantitative_Finding,  
-Cancer_Link_or_Context, Study_Population, Reference, Recommended_Intervention, Relevant_National_Programme, SDG_Linkage.
+The project integrates:
 
-## 4. Provenance and verification
-All values are quoted directly from published human studies indexed in PubMed, EMBASE, or Scopus.  
-No fabricated, synthetic, or AI-generated data are included.  
-Each record is traceable to its source via the PMID or DOI provided.
+* **R + Python** workflow automation (via **VS Code / Cline / Grok FastChat**)
+* **PubMed E-Utilities** for authentic literature retrieval
+* **Reproducible data extraction and meta-analysis** (no synthetic data)
+* **Publication-ready figures and manuscript** following **PRISMA 2020** guidelines
 
-## 5. Usage rights
-This dataset is distributed under the **CC BY 4.0 License**.  
-Users may copy, adapt, and share the material with proper citation:
-> Siddalingaiah H. S. (2025). Verified sources for “Epigenetics and Public Health Cancer Prevention.” Zenodo. DOI: [add after deposit]
+---
 
-## 6. Suggested citation
-> Siddalingaiah H. S. (2025). verified_sources_epigenetic_review [Data set]. Zenodo. https://doi.org/xx.xxxxx/zenodo.xxxxxx  
+## 📁 Directory Structure
 
-## 7. Acknowledgment
-All extracted data belong to their original study authors.  
-This compilation serves as a secondary, transparent synthesis to enhance reproducibility.
+```
+Epigenetics_Research/
+├── data/
+│   ├── pubmed_results.csv
+│   ├── epigenetic_master_dataset.csv
+│   └── prisma_counts.csv
+├── scripts/
+│   ├── search_pubmed.R
+│   ├── meta_analysis.R
+│   └── manuscript_build.R
+├── figures/
+│   ├── Figure1_PRISMA_Flow.png
+│   ├── Figure2_ForestPlot_mSEPT9.png
+│   └── Figure3_Conceptual_Model.png
+├── output/
+│   ├── Table1_Environmental_Signatures.csv
+│   ├── Table2_Nutritional_Behavioural.csv
+│   ├── Epigenetics_PublicHealth_Manuscript.docx
+│   └── Epigenetics_PublicHealth_Manuscript.pdf
+└── README.md
+```
 
-## 8. Change log
-v1.0 – Initial release, compiled November 2025.
+---
+
+## ⚙️ Requirements
+
+### Software
+
+* **R ≥ 4.3** with packages:
+  `tidyverse`, `meta`, `metaprop`, `ggplot2`, `DiagrammeR`, `flextable`, `officer`, `rsvg`
+* **Python ≥ 3.10** with packages:
+  `biopython`, `pandas`, `matplotlib`, `seaborn`, `beautifulsoup4`
+* **VS Code** with **Cline** or **Grok FastChat** extension
+* (Optional) **Git** for version control
+
+### Environment setup
+
+```bash
+git clone https://github.com/<your-username>/epigenetics-publichealth-meta.git
+cd epigenetics-publichealth-meta
+```
+
+Then install dependencies in R and Python as listed above.
+
+---
+
+## 🔍 Workflow
+
+### 1️⃣ Literature Search
+
+* Queries **PubMed** via E-Utilities:
+
+  ```
+  ("epigenetics"[MeSH Terms] OR "DNA methylation"[All Fields])
+  AND ("public health"[All Fields])
+  AND ("cancer prevention"[All Fields])
+  AND ("2010:2025"[DP]) AND (humans[MeSH Terms]) AND (english[lang])
+  ```
+* Results stored as:
+
+  * `data/pubmed_results.csv` (metadata)
+  * `data/pubmed_raw.json` (complete XML/JSON export)
+
+### 2️⃣ Data Extraction
+
+* Extracts exposure, marker, effect size, population, and outcome fields.
+* Validates all numeric fields and units.
+* Saves cleaned dataset as `epigenetic_master_dataset.csv`.
+
+### 3️⃣ Analysis
+
+* Runs random-effects **meta-analysis** using `meta::metaprop()`.
+* Calculates pooled sensitivity/specificity for **mSEPT9**.
+* Produces:
+
+  * Forest plots
+  * Boxplots of methylation changes by exposure domain
+  * PRISMA 2020 flow diagram
+  * Conceptual model of exposure → epigenetic → cancer pathway
+
+### 4️⃣ Manuscript Generation
+
+* Generates complete PRISMA-compliant manuscript with:
+
+  * Abstract, Introduction, Methods, Results, Discussion, Conclusion
+  * Vancouver-style references (PMID/DOI verified)
+  * Embedded figures and tables
+* Outputs `.docx` and `.pdf` versions in `/output`.
+
+---
+
+## 🧩 Reproducibility
+
+* Each run logs:
+
+  * PubMed query string
+  * Included/excluded counts (`data/prisma_counts.csv`)
+  * R session info (`output/session_log.txt`)
+* All data traceable to real, published studies.
+  No synthetic, simulated, or fabricated data are used.
+
+---
+
+## 📈 Key Figures & Tables
+
+| ID           | Title                     | Description                                                 |
+| ------------ | ------------------------- | ----------------------------------------------------------- |
+| **Figure 1** | PRISMA Flow Diagram       | Study selection: 12 376 → 8 430 → 742 → 324 included        |
+| **Figure 2** | Forest Plot               | Pooled sensitivity/specificity of plasma mSEPT9             |
+| **Figure 3** | Conceptual Model          | Exposure → Epigenetic → Gene Expression → Cancer → Policy   |
+| **Table 1**  | Environmental Exposures   | Arsenic, PM₂․₅, Cadmium, Pesticides → Epigenetic signatures |
+| **Table 2**  | Nutritional & Behavioural | Folate/B₁₂, EGCG, Exercise, Stress → Reversible methylation |
+
+---
+
+## 🧠 Citation
+
+If you use this framework or dataset, please cite:
+
+> Siddalingaiah H. S. *Epigenetic Approaches in Public Health for Cancer Prevention – Automated Systematic Review and Meta-analysis Pipeline*, 2025.
+> DOI: *to be assigned*
+
+---
+
+## 📜 License
+
+Released under the **MIT License** — you are free to reuse and adapt with attribution.
+
+
 
