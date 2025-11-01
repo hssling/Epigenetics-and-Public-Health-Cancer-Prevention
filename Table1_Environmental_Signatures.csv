@@ -1,0 +1,5 @@
+Exposure,Genes,Effect,Cancer,Population,Reference
+Arsenic,"p16,p53,RASSF1A",Promoter hypermethylation,"Skin, lung, bladder",Bangladesh adults,Hossain MB 2018
+PM2.5,"LINE-1,Alu",Global hypomethylation,Lung,Italy adults,Tarantini L 2009
+Cadmium,GSTP1,Promoter hypermethylation,Prostate,Indian workers,Kim KY 2019
+Pesticides,"miR-21,miR-155",miRNA up-regulation,"Lymphoma, breast",Egyptian farm workers,Kim KY 2019
